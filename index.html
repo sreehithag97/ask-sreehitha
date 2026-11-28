@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ask about Sreehitha Gangula's full-stack work and inspect the sources behind each answer.">
+  <title>Ask Sreehitha · Full-Stack Portfolio</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./"><span class="monogram">SG</span> Sreehitha Gangula</a>
+    <nav aria-label="Profile links"><a href="https://github.com/sreehithag97/ask-sreehitha">Source code</a><a href="https://www.linkedin.com/in/sreehitha-gangula-57425712b/">LinkedIn</a></nav>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <p class="kicker">FULL-STACK PORTFOLIO</p>
+      <h1 id="title">Ask <em>Sreehitha.</em></h1>
+      <p class="lede">Explore my projects in conversation. Every answer comes with sources you can open and verify.</p>
+    </section>
+    <div class="workspace">
+      <section class="chat" aria-labelledby="chat-title">
+        <div class="section-title"><h2 id="chat-title">Portfolio assistant</h2><button type="button" id="reset">Reset chat</button></div>
+        <div id="messages" class="messages" role="log" aria-label="Conversation" aria-live="polite"></div>
+        <div class="prompts" aria-label="Suggested questions">
+          <button type="button">Show me your projects</button>
+          <button type="button">How was this assistant built?</button>
+          <button type="button">Tell me about CSS motion</button>
+        </div>
+        <form id="chat-form"><label for="question" class="sr-only">Your question</label><input id="question" required maxlength="300" placeholder="Ask about the work…"><button type="submit" id="send">Send</button></form>
+      </section>
+      <aside class="evidence" aria-labelledby="evidence-title">
+        <div class="section-title"><h2 id="evidence-title">Answer sources</h2></div>
+        <div id="evidence-content" class="evidence-content"></div>
+      </aside>
+    </div>
+    <footer><span>Sreehitha Gangula</span><span id="runtime">Browser preview</span></footer>
+  </main>
+</body>
+</html>
