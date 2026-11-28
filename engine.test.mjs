@@ -64,3 +64,8 @@ test('provides employer-specific responsibilities and tools', () => {
     for (const phrase of expected) assert.ok(answer.includes(phrase), phrase);
   }
 });
+
+test('explains Oakland integrations, extensions and SaaS work', () => {
+  const {answer} = answerQuestion('What did you do with Ethos?');
+  for (const term of ['Ethos integrations', 'Ellucian extensions', 'SaaS migration', 'React']) assert.ok(answer.includes(term));
+});
