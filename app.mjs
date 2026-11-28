@@ -60,7 +60,7 @@ function reset() {
   generation++;
   setBusy(false);
   messages.replaceChildren();
-  appendMessage('Assistant', 'Hi! I can walk you through Sreehitha’s projects, explain how this assistant works, or point you to her GitHub and LinkedIn.');
+  appendMessage('Assistant', 'Hi! Ask about Sreehitha’s work experience, current role, technical skills, projects, or how to contact her.');
   showEvidence();
 }
 

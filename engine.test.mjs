@@ -12,7 +12,7 @@ test('ranks Motion Workbench first and returns supporting matches', () => {
 
 test('lists all projects on request and declines unsupported employment details', () => {
   assert.equal(answerQuestion('Show me your projects').citations.length, 3);
-  for (const question of ['Which employer did she work for?', 'What is the weather?']) {
+  for (const question of ['What is her phone number?', 'What is the weather?']) {
     assert.equal(answerQuestion(question).citations.length, 0);
   }
 });
@@ -34,4 +34,18 @@ test('HTTP handler serves the UI and returns the same answer as the engine', asy
   assert.equal(result.status, 200);
   assert.deepEqual(JSON.parse(result.body), answerQuestion(question));
   assert.equal((await request('/api/ask', 'POST', '{}')).status, 400);
+});
+
+test('answers recruiter questions from public portfolio records', () => {
+  for (const [question, id, expected] of [
+    ['What is your email address?', 'contact', 'sreehithag97@gmail.com'],
+    ['Where do you work now?', 'oakland', 'September 28, 2026'],
+    ['When did you leave UWM?', 'uwm', 'April 2025'],
+    ['What is your experience?', 'experience', 'Equifax'],
+    ['Where did you graduate?', 'education', 'University of Memphis'],
+  ]) {
+    const result = answerQuestion(question);
+    assert.equal(result.citations[0].id, id);
+    assert.ok(result.answer.includes(expected));
+  }
 });

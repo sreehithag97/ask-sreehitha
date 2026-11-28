@@ -2,7 +2,7 @@ import { sources } from './knowledge.mjs';
 
 const words = text => (text.toLowerCase().match(/[a-z0-9]+/g) ?? [])
   .filter(word => word.length > 2);
-const privateFields = /salary|address|phone|employer|worked|company|companies|years|graduate|degree|visa|lives|certification/i;
+const privateFields = /\b(salary|visa|certifications?|lives|home address|street address|phone number|telephone|mobile number|personal address)\b/i;
 
 export function answerQuestion(question) {
   const tokens = [...new Set(words(question))];
@@ -14,9 +14,20 @@ export function answerQuestion(question) {
   }).filter(item => item.score > 0).sort((a, b) => b.score - a.score);
 
   const asksForProjects = /\bprojects\b/i.test(question);
-  const selected = privateFields.test(question) ? [] : asksForProjects
-    ? ['motion', 'triage', 'architecture'].map(id => ranked.find(item => item.source.id === id) ??
-      { source: sources.find(source => source.id === id), matches: ['projects'], score: 1 })
+  const direct = [
+    [/\b(e-?mail|contact|reach)\b/i, 'contact'],
+    [/\b(oakland|occ)\b|\bcurrent(?:ly)? (?:work|job|role|employ)|\bwhere .* work now\b/i, 'oakland'],
+    [/\b(uwm|united wholesale mortgage)\b/i, 'uwm'],
+    [/\b(cvs|healthcare)\b/i, 'cvs'],
+    [/\b(equifax|infosys|amazon|northwestern mutual)\b/i, 'prior'],
+    [/\b(education|degree|graduate|studied|university)\b/i, 'education'],
+    [/\b(skills|tech stack|technologies)\b/i, 'skills'],
+    [/\b(experience|employers?|career history|work history|worked)\b/i, 'experience'],
+  ].find(([pattern]) => pattern.test(question));
+  const fromId = id => ranked.find(item => item.source.id === id) ??
+    { source: sources.find(source => source.id === id), matches: tokens, score: 1 };
+  const selected = privateFields.test(question) ? [] : direct ? [fromId(direct[1])] : asksForProjects
+    ? ['motion', 'triage', 'architecture'].map(fromId)
     : ranked.filter(item => item.score >= ranked[0].score - 1).slice(0, 2);
   return {
     answer: selected.length ? selected.map(item => item.source.text).join('\n\n')
