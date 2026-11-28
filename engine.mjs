@@ -1,4 +1,4 @@
-import { sources } from './knowledge.mjs';
+import { sources } from './knowledge.mjs?v=20261128b';
 
 const words = text => (text.toLowerCase().match(/[a-z0-9]+/g) ?? [])
   .filter(word => word.length > 2);

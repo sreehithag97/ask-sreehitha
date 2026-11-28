@@ -1,4 +1,4 @@
-import { answerQuestion } from './engine.mjs';
+import { answerQuestion } from './engine.mjs?v=20261128b';
 
 const messages = document.querySelector('#messages');
 const evidence = document.querySelector('#evidence-content');
