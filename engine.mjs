@@ -16,7 +16,7 @@ export function answerQuestion(question) {
   const asksForProjects = /\bprojects\b/i.test(question);
   const direct = [
     [/\b(e-?mail|contact|reach)\b/i, 'contact'],
-    [/\b(oakland|occ)\b|\bcurrent(?:ly)? (?:work|job|role|employ)|\bwhere .* work now\b/i, 'oakland'],
+    [/\b(oakland|occ|ellucian)\b|\bcurrent(?:ly)? (?:work|job|role|employ)|\bwhere .* work now\b/i, 'oakland'],
     [/\b(uwm|united wholesale mortgage)\b/i, 'uwm'],
     [/\b(cvs|healthcare)\b/i, 'cvs'],
     [/\b(equifax|infosys|amazon|northwestern mutual)\b/i, 'prior'],

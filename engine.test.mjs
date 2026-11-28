@@ -40,7 +40,9 @@ test('answers recruiter questions from public portfolio records', () => {
   for (const [question, id, expected] of [
     ['What is your email address?', 'contact', 'sreehithag97@gmail.com'],
     ['Where do you work now?', 'oakland', 'September 28, 2026'],
-    ['When did you leave UWM?', 'uwm', 'April 2025'],
+    ['Tell me about Ellucian', 'oakland', 'Senior Software Developer'],
+    ['When did you start at CVS?', 'cvs', 'April 2026'],
+    ['When did you leave UWM?', 'uwm', 'March 2025'],
     ['What is your experience?', 'experience', 'Equifax'],
     ['Where did you graduate?', 'education', 'University of Memphis'],
   ]) {
