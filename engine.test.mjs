@@ -51,3 +51,16 @@ test('answers recruiter questions from public portfolio records', () => {
     assert.ok(result.answer.includes(expected));
   }
 });
+
+test('provides employer-specific responsibilities and tools', () => {
+  for (const [question, expected] of [
+    ['Tell me about your UWM work', ['Fee Template', 'Entity Framework Core', 'Azure DevOps']],
+    ['What did you do at CVS?', ['DatoCMS', 'GrowthBook', 'Power BI']],
+    ['What was your role at Equifax?', ['October 2022', 'ASP.NET Core', 'SQL Server']],
+    ['What did you do at Infosys?', ['Northwestern Mutual', 'Azure DevOps']],
+    ['Tell me about Amazon', ['Alexa Data Associate', 'Power BI']],
+  ]) {
+    const { answer } = answerQuestion(question);
+    for (const phrase of expected) assert.ok(answer.includes(phrase), phrase);
+  }
+});

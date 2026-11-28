@@ -1,4 +1,4 @@
-import { sources } from './knowledge.mjs?v=20261128b';
+import { sources } from './knowledge.mjs?v=20261128c';
 
 const words = text => (text.toLowerCase().match(/[a-z0-9]+/g) ?? [])
   .filter(word => word.length > 2);
@@ -17,9 +17,11 @@ export function answerQuestion(question) {
   const direct = [
     [/\b(e-?mail|contact|reach)\b/i, 'contact'],
     [/\b(oakland|occ|ellucian)\b|\bcurrent(?:ly)? (?:work|job|role|employ)|\bwhere .* work now\b/i, 'oakland'],
-    [/\b(uwm|united wholesale mortgage)\b/i, 'uwm'],
+    [/\b(uwm|united wholesale mortgage|fee template)\b/i, 'uwm'],
     [/\b(cvs|healthcare)\b/i, 'cvs'],
-    [/\b(equifax|infosys|amazon|northwestern mutual)\b/i, 'prior'],
+    [/\b(equifax)\b/i, 'equifax'],
+    [/\b(infosys|northwestern mutual)\b/i, 'infosys'],
+    [/\b(amazon|alexa)\b/i, 'amazon'],
     [/\b(education|degree|graduate|studied|university)\b/i, 'education'],
     [/\b(skills|tech stack|technologies)\b/i, 'skills'],
     [/\b(experience|employers?|career history|work history|worked)\b/i, 'experience'],
