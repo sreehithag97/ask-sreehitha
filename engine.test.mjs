@@ -69,3 +69,9 @@ test('explains Oakland integrations, extensions and SaaS work', () => {
   const {answer} = answerQuestion('What did you do with Ethos?');
   for (const term of ['Ethos integrations', 'Ellucian extensions', 'SaaS migration', 'React']) assert.ok(answer.includes(term));
 });
+
+test('includes evidence excerpts with each citation', () => {
+  const result = answerQuestion('Tell me about UWM');
+  assert.match(result.citations[0].excerpt, /Fee Template/);
+  assert.ok(result.answer.includes(result.citations[0].excerpt));
+});

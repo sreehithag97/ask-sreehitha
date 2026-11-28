@@ -1,4 +1,4 @@
-import { answerQuestion } from './engine.mjs?v=20261128d';
+import { answerQuestion } from './engine.mjs?v=20261128e';
 
 const messages = document.querySelector('#messages');
 const evidence = document.querySelector('#evidence-content');
@@ -30,9 +30,10 @@ function showEvidence(result) {
   }
   for (const citation of result.citations) {
     const card = element('div', '', 'source');
-    const link = element('a', citation.title);
-    link.href = citation.href;
-    card.append(element('span', citation.label, 'source-label'), link,
+    const details = element('details');
+    const title = element('summary', citation.title);
+    details.append(title, element('p', citation.excerpt));
+    card.append(element('span', citation.label, 'source-label'), details,
       element('small', 'Matched ' + citation.matches.join(', ')));
     evidence.append(card);
   }
@@ -44,7 +45,11 @@ function appendMessage(role, text, result) {
   if (result?.citations.length) {
     const sources = element('button', 'Show sources (' + result.citations.length + ')', 'show-sources');
     sources.type = 'button';
-    sources.addEventListener('click', () => showEvidence(result));
+    sources.addEventListener('click', () => {
+      showEvidence(result);
+      const firstSource = evidence.querySelector('summary');
+      firstSource?.focus();
+    });
     message.append(sources);
   }
   messages.append(message);

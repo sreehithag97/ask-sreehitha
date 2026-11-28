@@ -35,7 +35,7 @@ export function answerQuestion(question) {
     answer: selected.length ? selected.map(item => item.source.text).join('\n\n')
       : 'I don’t have enough information in this portfolio to answer that. You can ask about Sreehitha’s projects, how the assistant works, or where to contact her.',
     citations: selected.map(({ source, matches, score }) => ({
-      id: source.id, title: source.title, href: source.href, label: source.label, matches, score
+      id: source.id, title: source.title, href: source.href, label: source.label, excerpt: source.text, matches, score
     })),
     tokens,
   };
